@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Personal portfolio showcasing software engineering projects and contact information.">
+  <title>Omar Alomari</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --max-width: 960px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Header */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      max-width: 680px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      border: 2px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 2.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .hero-bio {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: color 0.15s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-text {
+      max-width: 560px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .hero {
+        padding: 4rem 0 3.25rem;
+      }
+
+      .section {
+        padding: 3.25rem 0;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .btn,
+      .project-card,
+      .nav-links a,
+      .project-link {
+        transition: none;
+      }
+
+      .btn:hover,
+      .project-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">Omar alomari</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="avatar" role="img" aria-label="Profile avatar icon">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </div>
+        <div class="hero-text">
+          <h1 class="hero-name">Omar Alomari</h1>
+          <p class="hero-bio">
+            Computer Engineering at Yarmouk , Software Engineer (full stack web developer)
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+          <a href="#https://ieee-ias-yu.web.app/" class="btn btn-secondary">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+          <p class="section-subtitle">A few recent builds highlighting architecture, performance, and UI polish.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3 class="project-title">Taskflow Workspace</h3>
+            <p class="project-desc">
+              A keyboard-first project board featuring optimistic updates, drag-and-drop columns,
+              and local persistence for distraction-free planning.
+            </p>
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">TypeScript</li>
+              <li class="tag">React</li>
+              <li class="tag">CSS Grid</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/creervibecomapny-ops" class="project-link" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Source
+              </a>
+              <a href="https://creervibecomapny-ops.github.io/freelancer_portofolio/" class="project-link"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                Live Demo
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Pulse Metrics Dashboard</h3>
+            <p class="project-desc">
+              Responsive analytics dashboard designed to visualize latency, throughput, and error budgets
+              with clear hierarchy and accessible data labels.
+            </p>
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">JavaScript</li>
+              <li class="tag">REST API</li>
+              <li class="tag">Responsive UI</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/yourusername/pulse-metrics" class="project-link" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Source
+              </a>
+              <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                Live Demo
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Slate Component Kit</h3>
+            <p class="project-desc">
+              Lightweight, zero-dependency UI primitive library covering modals, drawers, and form controls
+              with strict focus management and ARIA compliance.
+            </p>
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS Custom Properties</li>
+              <li class="tag">A11y</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/yourusername/slate-kit" class="project-link" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Source
+              </a>
+              <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                Live Demo
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">DocuSearch CLI &amp; Web</h3>
+            <p class="project-desc">
+              Client-side markdown documentation browser with instant fuzzy search, keyboard navigation,
+              and clean print-ready article layouts.
+            </p>
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">Node.js</li>
+              <li class="tag">Markdown</li>
+              <li class="tag">Performance</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/yourusername/docusearch" class="project-link" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Source
+              </a>
+              <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                Live Demo
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card">
+          <h2 id="contact-heading" class="section-title">Let's Connect</h2>
+          <p class="contact-text">
+            Open to frontend engineering roles, technical consulting, and interesting collaborations.
+            Feel free to send an email or explore more of my code on GitHub.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:you@example.com" class="btn btn-primary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Email Me
+            </a>
+
+            <a href="mailto:you@example.com" class="btn btn-primary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              LinkedIn Profile
+            </a>
+            <a href="https://github.com/creervibecomapny-ops" class="btn btn-secondary" target="_blank"
+              rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Your Name. Built with clean HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
